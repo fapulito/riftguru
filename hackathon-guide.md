@@ -1,0 +1,116 @@
+# **Rift Rewind Hackathon Participant AWS Resources**
+
+---
+
+Requirements
+What to Build
+Build an AI-powered agent using AWS AI services and a League API to help League of Legends players reflect, learn, and improve.
+
+Using League Developer AI end-of-game match data, you’ll create an intelligent agent that generates personalized end-of-year insights players can actually use. The agent should help answer the kinds of questions players ask themselves or potentially even share surprising insights — highlighting trends, compiling key statistics and achievements, identifying areas for growth, and generating engaging retrospectives for players to celebrate and reflect on their past year in League. 
+
+Participants will work with the following dataset:
+
+Full-Year Match History – use this to identify growth areas, uncover persistent habits, and generate an end-of-year recap experience.
+
+Build tools that enable:
+
+Insights into persistent strengths and weaknesses
+
+Visualizations of player progress over time
+
+Fun, shareable year-end summaries (e.g., most-played champions, biggest improvements, highlight matches)
+
+Social comparisons (e.g., how you stack up against friends or which playstyles complement yours)
+
+Socially shareable moments and insights — creative ways for players to engage with friends on social platforms using their data
+
+These tools should go beyond what’s available on op.gg — they must demonstrate how generative AI on AWS can turn raw gameplay data into personalized, meaningful, and enjoyable retrospectives for players of all skill levels.
+
+
+What to Submit
+
+Access: Provide a public URL to your working application 
+
+Code: Provide a URL to your public code repository to show how your project was built.
+
+The repository must be public and open source by including one of the following open source license files:
+MIT - https://opensource.org/licenses/MIT
+Apache 2.0 - https://opensource.org/licenses/Apache-2.0
+Demo: Include a video (should be about 3 minutes) that demonstrates your submission. Videos must be uploaded to YouTube, Vimeo, or Facebook Video and made public.
+
+Methodology Write Up: Include a brief explanation of how your coaching agent works — your approach to analyzing match data, any additional data sources used, and the logic behind key insights or recommendations. Share what you discovered or learned during the development process, including challenges, improvements, or surprising patterns.
+
+Tooling: Include an explanation of the AWS AI services used to build the project.
+
+Optional Tagging: The AWS platform enables you to assign custom tags to your resources. A tag is a key-value pair applied to a resource to hold metadata about that resource. Each tag is a label consisting of a key and an optional value. Not all services and resource types currently support tags (see Services that support the Resource Groups Tagging API). We recommend that any infrastructure you launch be tagged with “key: rift-rewind-hackathon value: 2025”.
+
+## **AWS Fundamentals & Getting Started**
+
+* **AWS Getting Started Guide** \- Official AWS tutorial covering 12 onboarding tasks to learn launching and configuring AWS services across broad categories [AWS Tutorial: A Step-by-Step Tutorial for Beginners \[2025 Edition\]](https://www.simplilearn.com/tutorials/aws-tutorial) [https://aws.amazon.com/getting-started/](https://aws.amazon.com/getting-started/)  
+* **AWS Cloud Essentials** \- Core concepts of cloud computing and AWS fundamentals with answers to common questions about cloud computing [Introduction to Cloud Computing on AWS for Beginners \[2025\] | Udemy](https://www.udemy.com/course/introduction-to-cloud-computing-on-amazon-aws-for-beginners/)[https://aws.amazon.com/getting-started/cloud-essentials/](https://aws.amazon.com/getting-started/cloud-essentials/)  
+* **AWS Educate** \- Free, curated learning paths with hands-on labs for learners as young as 13, covering cloud skills with real-time practice [Machine Learning (ML) & Artificial Intelligence (AI) \- AWS Digital and Classroom Training](https://aws.amazon.com/training/learn-about/machine-learning/) [https://aws.amazon.com/education/awseducate/](https://aws.amazon.com/education/awseducate/)  
+* **AWS Hands-On Tutorials** \- Collection of practical tutorials for common AWS use cases with step-by-step guidance [Machine Learning (ML) on AWS \- ML Models and Tools \- AWS](https://aws.amazon.com/ai/machine-learning/) [https://aws.amazon.com/getting-started/hands-on/](https://aws.amazon.com/getting-started/hands-on/)  
+* **W3Schools AWS Cloud Practitioner Tutorial** \- Comprehensive tutorial covering AWS concepts, services, security, architecture, and pricing to prepare for AWS Certified Cloud Practitioner Exam [Artificial Intelligence | AWS News Blog](https://aws.amazon.com/blogs/aws/category/artificial-intelligence/) [https://www.w3schools.com/aws/](https://www.w3schools.com/aws/)
+
+## **Amazon Bedrock Resources**
+
+* **Amazon Bedrock Workshop** \- Hands-on workshop for developers introducing foundation models through Amazon Bedrock, covering text generation, image creation, chatbots, and integration with LangChain and FAISS [Amazon Web Services](https://aws.amazon.com/bedrock/agents/)[GitHub](https://github.com/aws-samples/amazon-bedrock-workshop) [https://github.com/aws-samples/amazon-bedrock-workshop](https://github.com/aws-samples/amazon-bedrock-workshop)  
+* **Amazon Bedrock Samples Repository** \- Comprehensive examples for all available foundational models including agents, custom model import, multimodal data, RAG implementation, and responsible AI [Amazon Web Services](https://aws.amazon.com/getting-started/)[GitHub](https://github.com/aws-samples/amazon-bedrock-samples) [https://github.com/aws-samples/amazon-bedrock-samples](https://github.com/aws-samples/amazon-bedrock-samples)  
+* **Amazon Bedrock RAG Workshop** \- Workshop focused on retrieval-augmented generation with Amazon Bedrock using LangChain, FAISS, and various vector stores [GitHub \- aws-samples/amazon-bedrock-rag-workshop: Workshop Studio](https://github.com/aws-samples/amazon-bedrock-rag-workshop) [https://github.com/aws-samples/amazon-bedrock-rag-workshop](https://github.com/aws-samples/amazon-bedrock-rag-workshop)  
+* **Amazon Bedrock Customization Workshop** \- Workshop for model customization with Amazon Bedrock, covering continued pre-training and fine-tuning with hands-on activities [GitHub \- aws-samples/amazon-bedrock-customization-workshop](https://github.com/aws-samples/amazon-bedrock-customization-workshop) [https://github.com/aws-samples/amazon-bedrock-customization-workshop](https://github.com/aws-samples/amazon-bedrock-customization-workshop)  
+* **Bedrock Prompting Workshop** \- Workshop focusing on prompt engineering techniques and best practices for Amazon Bedrock [GitHub \- aws-samples/bedrock-prompting-workshop](https://github.com/aws-samples/bedrock-prompting-workshop) [https://github.com/aws-samples/bedrock-prompting-workshop](https://github.com/aws-samples/bedrock-prompting-workshop)  
+* **RAG Workshop with Amazon Bedrock Knowledge Bases** \- Workshop demonstrating retrieval-augmented generation using Amazon Bedrock Knowledge Bases [GitHub \- aws-samples/rag-workshop-amazon-bedrock-knowledge-bases](https://github.com/aws-samples/rag-workshop-amazon-bedrock-knowledge-bases) [https://github.com/aws-samples/rag-workshop-amazon-bedrock-knowledge-bases](https://github.com/aws-samples/rag-workshop-amazon-bedrock-knowledge-bases)  
+* **Amazon Bedrock Resources Page** \- Official AWS resource hub with workshops, blogs, tutorials, and documentation for building generative AI applications [Amazon Web Services](https://aws.amazon.com/bedrock/agentcore/)[Amazon Web Serviceshttps://aws.amazon.com/bedrock/resources/](https://aws.amazon.com/bedrock/resources/)
+
+## **Amazon Bedrock Agents**
+
+* **Bedrock Multi-Agents Collaboration Workshop** \- Workshop showcasing multi-agent collaboration capabilities with Energy Efficiency Management System using supervisor and specialized sub-agents [Amazon Web Services](https://aws.amazon.com/bedrock/)[GitHub](https://github.com/aws-samples/bedrock-multi-agents-collaboration-workshop) [https://github.com/aws-samples/bedrock-multi-agents-collaboration-workshop](https://github.com/aws-samples/bedrock-multi-agents-collaboration-workshop)  
+* **Amazon Bedrock Agents Guide** \- Comprehensive guide covering building agents with Boto3 SDK, integrating Knowledge Bases, and testing agent functionality [Introducing Amazon Bedrock AgentCore: Securely deploy and operate AI agents at any scale (preview) | AWS News Blog](https://aws.amazon.com/blogs/aws/introducing-amazon-bedrock-agentcore-securely-deploy-and-operate-ai-agents-at-any-scale/) [https://github.com/aws-samples/amazon-bedrock-workshop/blob/main/05\_Agents/README.md](https://github.com/aws-samples/amazon-bedrock-workshop/blob/main/05_Agents/README.md)  
+* **Amazon Bedrock Agents Documentation** \- Official documentation covering agent creation, orchestration, memory retention, and multi-agent collaboration [Amazon Web Services (AWS) Tutorial \- GeeksforGeeks](https://www.geeksforgeeks.org/devops/aws-tutorial/)[https://aws.amazon.com/bedrock/agents/](https://aws.amazon.com/bedrock/agents/)  
+* **Amazon Bedrock AgentCore** \- Preview service for deploying and operating AI agents at scale with enterprise-grade security, memory management, and tool integration [Cloudiofy](https://cloudiofy.com/aws-tutorial/)[Coursera](https://www.coursera.org/specializations/aws-fundamentals)[https://aws.amazon.com/bedrock/agentcore/](https://aws.amazon.com/bedrock/agentcore/)
+
+## **Amazon Strands Agents**
+
+* Strands Agents Official Documentation \- Comprehensive documentation covering quickstart guide, model provider configuration, tool integration, multi-agent patterns, and deployment options Strands Agents \- The AI IDE for prototype to production [https://strandsagents.com/latest/documentation/docs/](https://strandsagents.com/latest/documentation/docs/)  
+* Strands Agents GitHub Repository \- Open source SDK repository with examples, code samples, and contribution guidelines for building AI agents with model-driven approach GitHub \- aws-samples/strands-agents: Open source SDK for building and running AI agents [https://github.com/aws-samples/strands-agents](https://github.com/aws-samples/strands-agents)  
+* Strands Agents 1.0 Release Blog \- Announcement of production-ready version with multi-agent orchestration, Agent-to-Agent (A2A) protocol support, and session management features Introducing Strands Agents 1.0: Production-Ready Multi-Agent Orchestration Made Simple | AWS Open Source Blog [https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple/](https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple/)  
+* Strands Agents Technical Deep Dive \- Detailed exploration of agent architectures, observability features, integration with AWS environments, and production use cases Amazon Strands Agents SDK: A technical deep dive into agent architectures and observability | AWS Machine Learning Blog [https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability/](https://aws.amazon.com/blogs/machine-learning/strands-agents-sdk-a-technical-deep-dive-into-agent-architectures-and-observability/)  
+* Strands Agents Quickstart Guide \- Step-by-step tutorial for creating first agent, adding tools, configuring model providers, and debugging with complete code examples Quickstart \- Strands Agents [https://strandsagents.com/latest/documentation/docs/user-guide/quickstart/](https://strandsagents.com/latest/documentation/docs/user-guide/quickstart/)  
+* Strands Agents Example Tools Package \- Collection of pre-built tools for file manipulation, API requests, AWS service interactions, and Python function integration GitHub \- aws-samples/strands-agents-tools: Example tools package [https://github.com/aws-samples/strands-agents-tools](https://github.com/aws-samples/strands-agents-tools)  
+* AWS Prescriptive Guidance for Strands Agents \- Architectural guidance covering when to use Strands Agents, implementation approaches, real-world examples, and best practices for autonomous AI solutions Strands Agents \- AWS Prescriptive Guidance [https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html)  
+* Model Context Protocol (MCP) and Inter-Agent Communication \- Blog post covering MCP protocol support, agent-to-agent communication patterns, and AWS contributions to open standards Open Protocols for Agent Interoperability Part 1: Inter-Agent Communication on MCP | AWS Open Source Blog [https://aws.amazon.com/blogs/opensource/open-protocols-for-agent-interoperability-part-1-inter-agent-communication-on-mcp/](https://aws.amazon.com/blogs/opensource/open-protocols-for-agent-interoperability-part-1-inter-agent-communication-on-mcp/)  
+* Strands Agents Builder Package \- Agent builder tool that leverages LLMs to generate custom tools and agents for development workflows GitHub \- aws-samples/strands-agents-builder: Agent builder package [https://github.com/aws-samples/strands-agents-builder](https://github.com/aws-samples/strands-agents-builder)
+
+## **Kiro AI IDE**
+
+* Kiro Official Website \- Main portal for downloading Kiro IDE, accessing documentation, tutorials, and getting started with spec-driven AI development The AI IDE for prototype to production [https://kiro.dev/](https://kiro.dev/)  
+* Kiro Introduction Blog \- Official announcement explaining spec-driven development approach, agent hooks, steering rules, and production-ready features for AI-assisted coding Introducing Kiro \- Kiro Blog [https://kiro.dev/blog/introducing-kiro/](https://kiro.dev/blog/introducing-kiro/)  
+* Kiro Installation and Setup Guide \- Step-by-step walkthrough for installing Kiro on Windows, macOS, and Linux with configuration for AWS Builder ID, Amazon Q integration, and VS Code settings import Introducing Kiro – An AI IDE That Thinks Like a Developer | DEV Community [https://dev.to/aws-builders/introducing-kiro-an-ai-ide-that-thinks-like-a-developer-42jp](https://dev.to/aws-builders/introducing-kiro-an-ai-ide-that-thinks-like-a-developer-42jp)  
+* Kiro Feature Overview \- Comprehensive overview of specs, agent hooks, vibe coding, Model Context Protocol (MCP) support, and agentic AI chat capabilities Kiro \- The New Agentic AI IDE from AWS | DEV Community [https://dev.to/aws-builders/kiro-the-new-agentic-ai-ide-from-aws-5311](https://dev.to/aws-builders/kiro-the-new-agentic-ai-ide-from-aws-5311)  
+* Kiro Production Use Cases \- Real-world examples including AI Compliance Auditor, HR automation platform, calendar applications, and conference management systems built with spec-driven development 👻 Kiro Agentic AI IDE: Beyond a Coding Assistant \- Full Stack Software Development with Spec Driven AI | AWS re:Post [https://repost.aws/articles/AROjWKtr5RTjy6T2HbFJD\_Mw/%F0%9F%91%BB-kiro-agentic-ai-ide-beyond-a-coding-assistant-full-stack-software-development-with-spec-driven-ai](https://repost.aws/articles/AROjWKtr5RTjy6T2HbFJD_Mw/%F0%9F%91%BB-kiro-agentic-ai-ide-beyond-a-coding-assistant-full-stack-software-development-with-spec-driven-ai)  
+* AWS MCP Servers for Kiro \- Local AWS API MCP server with complete AWS API knowledge and AWS Knowledge MCP server with up-to-date AWS documentation for enhanced development workflows AWS announces new innovations for building AI agents at AWS Summit New York 2025 [https://www.aboutamazon.com/news/aws/aws-summit-agentic-ai-innovations-2025](https://www.aboutamazon.com/news/aws/aws-summit-agentic-ai-innovations-2025)  
+* Kiro vs Traditional AI Coding Tools \- Analysis comparing Kiro's agentic approach to conventional code assistants, highlighting spec-driven development and production readiness features AWS launches Kiro, an IDE powered by AI agents | Constellation Research Inc. [https://www.constellationr.com/blog-news/insights/aws-launches-kiro-ide-powered-ai-agents](https://www.constellationr.com/blog-news/insights/aws-launches-kiro-ide-powered-ai-agents)  
+* Kiro Best Practices and Tips \- Community-driven recommendations for effective use of steering files, agent hooks, MCP servers, task management, and project structure optimization Kiro Community Discussions and Best Practices [https://kiro.dev/community/](https://kiro.dev/community/)
+
+## **Amazon SageMaker Generative AI**
+
+* **Amazon SageMaker Generative AI Repository** \- Repository for training and deploying generative AI models including text-to-text, text-to-image generation, and prompt engineering playground [GitHub \- aws-samples/amazon-sagemaker-generativeai: Repository for training and deploying Generative AI models, including text-text, text-to-image generation and prompt engineering playground using SageMaker Studio.https://github.com/aws-samples/amazon-sagemaker-generativeai](https://github.com/aws-samples/amazon-sagemaker-generativeai)  
+* **Amazon SageMaker Examples** \- Comprehensive collection of end-to-end notebooks demonstrating machine learning tasks including dedicated generative AI examples [GitHub \- aws/amazon-sagemaker-examples: Example 📓 Jupyter notebooks that demonstrate how to build, train, and deploy machine learning models using 🧠 Amazon SageMaker.](https://github.com/aws/amazon-sagemaker-examples) [https://github.com/aws/amazon-sagemaker-examples](https://github.com/aws/amazon-sagemaker-examples)  
+* **SageMaker Studio Foundation Models Workshop** \- Workshop focusing on building with generative AI on SageMaker Studio including LLM playground, prompt engineering, RAG systems, and fine-tuning [GitHub \- aws-samples/sagemaker-studio-foundation-models](https://github.com/aws-samples/sagemaker-studio-foundation-models) [https://github.com/aws-samples/sagemaker-studio-foundation-models](https://github.com/aws-samples/sagemaker-studio-foundation-models)  
+* **Generative AI Workshop: Build Multifunctional Chatbot on SageMaker** \- Workshop demonstrating how to build a multi-functional chatbot leveraging AWS Bedrock Knowledge Base and multiple AI models [GitHub \- aws-samples/generative-ai-workshop-build-a-multifunctional-chatbot-on-sagemaker](https://github.com/aws-samples/generative-ai-workshop-build-a-multifunctional-chatbot-on-sagemaker) [https://github.com/aws-samples/generative-ai-workshop-build-a-multifunctional-chatbot-on-sagemaker](https://github.com/aws-samples/generative-ai-workshop-build-a-multifunctional-chatbot-on-sagemaker)  
+* **GenAI for Builders Workshop** \- Workshop targeting traditional ML personas (Data Scientists and ML Engineers) to leverage generative AI models on SageMaker [GitHub \- aws-samples/genai-for-builders: Workshop for getting started with generative AI on Amazon SageMaker](https://github.com/aws-samples/genai-for-builders) [https://github.com/aws-samples/genai-for-builders](https://github.com/aws-samples/genai-for-builders)  
+* **Generative AI on Amazon SageMaker Collection** \- Growing collection including Foundation Model Playground setup, customization, deployment, evaluation, monitoring, and FMOps workflows [GitHub \- aws-samples/generative-ai-on-amazon-sagemaker: Amazon SageMaker AI collection of examples, code samples and recipes.](https://github.com/aws-samples/generative-ai-on-amazon-sagemaker) [https://github.com/aws-samples/generative-ai-on-amazon-sagemaker](https://github.com/aws-samples/generative-ai-on-amazon-sagemaker)  
+* **Generative AI SageMaker CDK Demo** \- Deploy generative AI models from SageMaker JumpStart using AWS CDK, featuring Stable Diffusion and FLAN-T5-XL models [GitHub \- aws-samples/generative-ai-sagemaker-cdk-demo: Deploy Generative AI models from Amazon SageMaker JumpStart using AWS CDKhttps://github.com/aws-samples/generative-ai-sagemaker-cdk-demo](https://github.com/aws-samples/generative-ai-sagemaker-cdk-demo)  
+* **Amazon SageMaker Personalized Generative AI** \- Project for fine-tuning and serving hyper-personalized generative AI models at scale using Multi-model Endpoints [GitHub \- aws-samples/amazon-sagemaker-personalized-generative-ai: This project simplifies personalized Gen-AI SaaS apps. We fine-tune pre-trained models for users, use single GPUs, and ensure real-time responsiveness. A base txt2img Stable Diffusion model from SageMaker JumpStart is used. Challenges include traffic spikes, low-latency, and cost-efficiency. We aim for efficient, user-centric AI solutions.](https://github.com/aws-samples/amazon-sagemaker-personalized-generative-ai) [https://github.com/aws-samples/amazon-sagemaker-personalized-generative-ai](https://github.com/aws-samples/amazon-sagemaker-personalized-generative-ai)
+
+## **AWS AI/ML Training & Documentation**
+
+* **AWS AI/ML Training Courses** \- Digital training courses, classroom training, and certification for specialized machine learning roles including Amazon SageMaker, Comprehend, and Bedrock [Artificial Intelligence | Artificial Intelligence](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/) [https://aws.amazon.com/training/learn-about/machine-learning/](https://aws.amazon.com/training/learn-about/machine-learning/)  
+* **AWS Machine Learning Documentation** \- Comprehensive documentation for ML services, infrastructure, and deployment resources with focus on Amazon SageMaker [Generative AI | Artificial Intelligence](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/generative-ai/)[https://aws.amazon.com/ai/machine-learning/](https://aws.amazon.com/ai/machine-learning/)  
+* **AWS AI Services Overview** \- Comprehensive overview of AI services including agentic AI, conversational analytics, and responsible AI tools [AWS Blogs \- Cloud news & innovation | Amazon Web Services (AWS)](https://aws.amazon.com/blogs/)[https://aws.amazon.com/ai/](https://aws.amazon.com/ai/)
+
+## **AWS Blogs for Latest Updates**
+
+* **AWS Machine Learning Blog** \- Official blog covering latest developments in AI and ML including Amazon Bedrock Data Automation, RAG implementations, and practical use cases [AI/ML | AWS Cloud Operations Blog](https://aws.amazon.com/blogs/mt/tag/ai-ml/)[https://aws.amazon.com/blogs/machine-learning/](https://aws.amazon.com/blogs/machine-learning/)  
+* **AWS AI News Blog** \- Latest news and announcements about AI services, foundation models, and practical implementations [Blog \- Amazon Science](https://www.amazon.science/blog) [https://aws.amazon.com/blogs/aws/category/artificial-intelligence/](https://aws.amazon.com/blogs/aws/category/artificial-intelligence/)  
+* **AWS Generative AI Blog** \- Focused content on generative AI implementations, pricing analysis, and real-world applications [https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/generative-ai/](https://aws.amazon.com/blogs/machine-learning/category/artificial-intelligence/generative-ai/)

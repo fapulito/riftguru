@@ -1,0 +1,6 @@
+# AWS SDK for Python
+boto3>=1.34.0
+
+# Data manipulation (optional, but useful for future enhancements)
+# Note: pandas is heavy for Lambda, only include if needed
+# pandas>=2.0.0

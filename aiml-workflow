@@ -1,0 +1,24 @@
+3. AI/ML Workflow
+Feature Engineering
+Parse each match JSON → extract KDA, damage type, win flag, champion ID, role.
+Aggregate per champion, per role, per month.
+Compute growth curves (e.g., win‑rate Δ per month).
+Prompt Engineering
+Template:
+You are an elite League of Legends coach.  
+Data snapshot: {summary_of_stats}
+Ask the user for 3 improvement areas, highlight best moments, and provide a concise year‑in‑review (≤200 words).
+
+Pass the summary via Bedrock Chat (model: Claude‑3.5 Sonnet).
+Receive a JSON response: {text, tips, highlight_matches}.
+Image Generation
+Prompt: “Create a 800×600 banner with the player’s name, most‑played champion, win‑rate badge, and a stylised ‘Year‑in‑Review’ title.”
+Bedrock Stable Diffusion (or Claude‑3 image model).
+Retrieval
+Build a vector store (FAISS via LangChain) of match narratives (e.g., “I secured a 5‑kill combo at 25 minutes”).
+Bedrock RAG: ask LLM to pull the top 3 highlight matches from the vector store and embed short text snippets in the recap.
+Recommendation Engine
+Simple rule‑based logic:
+If champion win‑rate < 40% → “Try a different role or practice last‑hit.”
+If average damage per minute < 300 → “Focus on damage scaling.”
+These rules are encoded in the prompt or in a Lambda that post‑processes Bedrock output.

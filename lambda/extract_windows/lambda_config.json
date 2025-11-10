@@ -1,0 +1,23 @@
+{
+  "function_name": "extract-windows",
+  "description": "Extract 30-second sliding windows from League of Legends match timelines with clutch detection features",
+  "runtime": "python3.12",
+  "handler": "handler.lambda_handler",
+  "memory_size_mb": 512,
+  "timeout_seconds": 30,
+  "environment_variables": {
+    "MATCHES_BUCKET": "riftguru-matches-prod",
+    "LOG_LEVEL": "INFO"
+  },
+  "iam_permissions": [
+    "s3:GetObject - Read match JSON files from S3",
+    "logs:CreateLogGroup - Create CloudWatch log groups",
+    "logs:CreateLogStream - Create CloudWatch log streams",
+    "logs:PutLogEvents - Write logs to CloudWatch"
+  ],
+  "tags": {
+    "project": "riftguru",
+    "component": "clutch-play-detection",
+    "hackathon": "rift-rewind-2025"
+  }
+}
