@@ -19,20 +19,10 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-MANIFEST
-
-# Virtual Environment
 .venv/
 venv/
 ENV/
 env/
-
-# IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
 
 # CDK
 cdk.out/
@@ -40,34 +30,46 @@ cdk.out/
 cdk.context.json
 
 # AWS
-.aws-sam/
+*.pem
+.aws/
 
-# Data and Models
-data/
-models/*.txt
-models/*.pkl
-evaluation/
-*.csv
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
 
 # Logs
 *.log
 logs/
 
-# OS
-.DS_Store
-Thumbs.db
+# Data files (too large for git)
+data/*.json
+!data/README.md
+
+# Models (too large for git)
+models/*.pkl
+models/*.txt
+!models/README.md
 
 # Temporary files
 *.tmp
 *.bak
-*.cache
+response.json
+test_payload.json
 
-# Jupyter
-.ipynb_checkpoints/
+# Vercel
+.vercel
 
-# Environment variables
+# Node
+node_modules/
+package-lock.json
+
+# Kiro
+.kiro/
+
+# Environment
 .env
 .env.local
-
-# CDK Asset references (generated)
-cdk_model_asset.json

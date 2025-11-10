@@ -8,11 +8,23 @@ Implements rule-based filtering to identify potential clutch moments.
 import json
 import os
 import logging
+import sys
 from typing import Dict, List, Optional
 from decimal import Decimal
 
 import boto3
 from botocore.exceptions import ClientError
+
+# Add lambda directory to path for imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+
+from error_handler import (
+    ErrorCode,
+    create_error_response,
+    log_structured_error,
+    handle_exception
+)
 
 # Configure logging
 logger = logging.getLogger()
@@ -29,22 +41,52 @@ def lambda_handler(event: Dict, context) -> Dict:
     """
     Lambda handler for extracting clutch windows from match timelines.
     
-    Input event:
-        {
+    Supports both single match and batch processing modes:
+    
+    Single match mode:
+        Input: {
             "match_id": "NA1_4567890123",
             "s3_path": "s3://riftguru-matches-prod/raw/NA1_4567890123.json"
         }
-    
-    Output:
-        {
+        Output: {
             "match_id": "NA1_4567890123",
-            "windows": [
-                {
-                    "start_timestamp": 720000,
-                    "features": {...}
-                }
+            "windows": [...]
+        }
+    
+    Batch mode:
+        Input: {
+            "matches": [
+                {"match_id": "NA1_123", "s3_path": "s3://..."},
+                {"match_id": "NA1_456", "s3_path": "s3://..."}
             ]
         }
+        Output: {
+            "results": [
+                {"match_id": "NA1_123", "windows": [...]},
+                {"match_id": "NA1_456", "windows": [...]}
+            ],
+            "errors": [
+                {"match_id": "NA1_789", "error_code": "...", "error_message": "..."}
+            ]
+        }
+    """
+    # Check if this is batch processing mode
+    if 'matches' in event:
+        return process_batch(event.get('matches', []))
+    else:
+        # Single match mode
+        return process_single_match(event)
+
+
+def process_single_match(event: Dict) -> Dict:
+    """
+    Process a single match and extract clutch windows.
+    
+    Args:
+        event: Single match event with match_id and s3_path
+    
+    Returns:
+        Result dict with match_id and windows, or error response
     """
     try:
         # Parse input event
@@ -60,7 +102,11 @@ def lambda_handler(event: Dict, context) -> Dict:
         match_data = download_match_from_s3(s3_path)
         
         if not match_data:
-            logger.warning(f"No match data found for {match_id}")
+            # Graceful degradation: Log warning and return empty windows
+            logger.warning(
+                f"No match data found for {match_id} at {s3_path}. "
+                f"Returning empty windows array to continue pipeline execution."
+            )
             return {
                 "match_id": match_id,
                 "windows": []
@@ -70,7 +116,11 @@ def lambda_handler(event: Dict, context) -> Dict:
         timeline = extract_timeline(match_data, match_id)
         
         if not timeline:
-            logger.warning(f"No timeline data found for match {match_id}")
+            # Graceful degradation: Log warning and return empty windows
+            logger.warning(
+                f"Timeline data is missing for match {match_id}. "
+                f"This match will be skipped. Returning empty windows array to continue pipeline execution."
+            )
             return {
                 "match_id": match_id,
                 "windows": []
@@ -90,13 +140,96 @@ def lambda_handler(event: Dict, context) -> Dict:
         }
         
     except Exception as e:
-        logger.error(f"Error processing match {event.get('match_id', 'unknown')}: {str(e)}", exc_info=True)
-        return {
-            "error_code": "EXTRACTION_FAILED",
-            "error_message": str(e),
-            "match_id": event.get('match_id', 'unknown'),
-            "recoverable": False
+        # Use structured error handling
+        return handle_exception(
+            exception=e,
+            match_id=event.get('match_id', 'unknown'),
+            default_error_code=ErrorCode.EXTRACTION_FAILED,
+            additional_context={
+                "s3_path": event.get('s3_path'),
+                "lambda_function": "extract_windows"
+            }
+        )
+
+
+def process_batch(matches: List[Dict]) -> Dict:
+    """
+    Process multiple matches with resilience.
+    
+    Implements batch processing resilience:
+    - Catches exceptions for individual matches
+    - Continues processing remaining matches
+    - Aggregates errors in final response
+    
+    Args:
+        matches: List of match dicts with match_id and s3_path
+    
+    Returns:
+        Dict with results array (successful) and errors array (failed)
+    """
+    logger.info(f"Processing batch of {len(matches)} matches")
+    
+    results = []
+    errors = []
+    
+    for match in matches:
+        match_id = match.get('match_id', 'unknown')
+        
+        try:
+            # Process single match
+            result = process_single_match(match)
+            
+            # Check if result is an error response
+            if 'error_code' in result:
+                # This match failed, add to errors
+                errors.append(result)
+                logger.warning(
+                    f"Match {match_id} failed with error: {result.get('error_code')} - "
+                    f"{result.get('error_message')}"
+                )
+            else:
+                # Success, add to results
+                results.append(result)
+                logger.info(
+                    f"Successfully processed match {match_id}: "
+                    f"{len(result.get('windows', []))} windows extracted"
+                )
+        
+        except Exception as e:
+            # Catch any unexpected exceptions and continue processing
+            error_response = handle_exception(
+                exception=e,
+                match_id=match_id,
+                default_error_code=ErrorCode.EXTRACTION_FAILED,
+                additional_context={
+                    "s3_path": match.get('s3_path'),
+                    "lambda_function": "extract_windows",
+                    "batch_processing": True
+                }
+            )
+            errors.append(error_response)
+            
+            logger.error(
+                f"Unexpected error processing match {match_id}: {str(e)}. "
+                f"Continuing with remaining matches.",
+                exc_info=True
+            )
+    
+    # Log batch processing summary
+    logger.info(
+        f"Batch processing complete: {len(results)} successful, "
+        f"{len(errors)} failed out of {len(matches)} total matches"
+    )
+    
+    return {
+        "results": results,
+        "errors": errors,
+        "summary": {
+            "total_matches": len(matches),
+            "successful": len(results),
+            "failed": len(errors)
         }
+    }
 
 
 def download_match_from_s3(s3_path: str) -> Optional[Dict]:
@@ -132,19 +265,38 @@ def download_match_from_s3(s3_path: str) -> Optional[Dict]:
     except ClientError as e:
         error_code = e.response['Error']['Code']
         if error_code == 'NoSuchKey':
-            logger.warning(f"S3 object not found: {s3_path}")
+            log_structured_error(
+                error_code=ErrorCode.S3_DOWNLOAD_FAILED,
+                error_message=f"S3 object not found: {s3_path}",
+                additional_context={"s3_path": s3_path, "aws_error_code": error_code}
+            )
             return None
         else:
-            logger.error(f"S3 download error: {error_code}")
+            log_structured_error(
+                error_code=ErrorCode.S3_DOWNLOAD_FAILED,
+                error_message=f"S3 download error: {error_code}",
+                additional_context={"s3_path": s3_path, "aws_error_code": error_code},
+                exc_info=True
+            )
             raise
     except json.JSONDecodeError as e:
-        logger.error(f"JSON parse error for {s3_path}: {str(e)}")
+        log_structured_error(
+            error_code=ErrorCode.JSON_PARSE_FAILED,
+            error_message=f"JSON parse error for {s3_path}: {str(e)}",
+            additional_context={"s3_path": s3_path},
+            exc_info=True
+        )
         return None
 
 
 def extract_timeline(match_data: Dict, match_id: str) -> Optional[Dict]:
     """
     Extract timeline data from match JSON.
+    
+    Implements graceful degradation for missing timeline data:
+    - Logs warning when timeline data is missing
+    - Returns None to allow pipeline to continue
+    - Handles malformed JSON structures
     
     Args:
         match_data: Full match JSON from Riot API
@@ -154,13 +306,29 @@ def extract_timeline(match_data: Dict, match_id: str) -> Optional[Dict]:
         Timeline dict with frames array or None if missing
     """
     try:
-        # Navigate to timeline.frames
+        # Navigate to frames - check both info.frames and info.timeline.frames
         info = match_data.get('info', {})
-        timeline = info.get('timeline', {})
-        frames = timeline.get('frames', [])
+        
+        if not info:
+            logger.warning(
+                f"Match {match_id} has no 'info' field. "
+                f"Timeline data is missing. Match will be skipped."
+            )
+            return None
+        
+        # Try info.frames first (new format), then info.timeline.frames (old format)
+        frames = info.get('frames', [])
         
         if not frames:
-            logger.warning(f"Match {match_id} has no timeline frames")
+            timeline = info.get('timeline', {})
+            if timeline:
+                frames = timeline.get('frames', [])
+        
+        if not frames:
+            logger.warning(
+                f"Match {match_id} has no timeline frames. "
+                f"Timeline data is missing or empty. Match will be skipped."
+            )
             return None
         
         logger.info(f"Found {len(frames)} timeline frames for match {match_id}")
@@ -171,7 +339,10 @@ def extract_timeline(match_data: Dict, match_id: str) -> Optional[Dict]:
         }
         
     except Exception as e:
-        logger.error(f"Error extracting timeline for match {match_id}: {str(e)}")
+        logger.warning(
+            f"Error extracting timeline for match {match_id}: {str(e)}. "
+            f"Timeline data is malformed or missing. Match will be skipped."
+        )
         return None
 
 

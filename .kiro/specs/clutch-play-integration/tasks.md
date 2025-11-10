@@ -116,36 +116,54 @@
     - Create CDK Asset for model file
     - _Requirements: 2.4, 2.5_
 
-- [ ] 4. Implement Predict Clutch Lambda function
-  - [ ] 4.1 Create Lambda handler with model loading
+- [x] 4. Implement Predict Clutch Lambda function
+
+
+
+
+
+  - [x] 4.1 Create Lambda handler with model loading
+
+
     - Write `lambda/predict_clutch/handler.py`
     - Implement cold start model download from S3
     - Load model from `/opt/clutch_lgbm.pkl`
     - Cache model in memory for warm starts
     - _Requirements: 2.6, 2.7_
   
-  - [ ] 4.2 Implement prediction logic
+  - [x] 4.2 Implement prediction logic
+
     - Convert window features dict to pandas DataFrame
     - Call `model.predict()` for each window
     - Filter windows with impact_score ≥ 0.75
     - Return clutch_windows array with scores
     - _Requirements: 1.5_
   
-  - [ ] 4.3 Add CloudWatch metrics and logging
+  - [x] 4.3 Add CloudWatch metrics and logging
+
     - Emit ClutchPredictionLatency metric
     - Log match_id, timestamp, impact_score for each prediction
     - Add error logging for failed predictions
     - _Requirements: 7.1, 7.2_
   
-  - [ ] 4.4 Configure Lambda dependencies
+  - [x] 4.4 Configure Lambda dependencies
+
+
     - Create `requirements.txt` with lightgbm, pandas, boto3
     - Set memory to 1024 MB
     - Set timeout to 30 seconds
     - Add environment variables (MODEL_S3_BUCKET, MODEL_S3_KEY, CLUTCH_THRESHOLD)
     - _Requirements: 2.6_
+- [x] 5. Implement Enrich Narratives Lambda function
+
+
+
 
 - [ ] 5. Implement Enrich Narratives Lambda function
-  - [ ] 5.1 Create Lambda handler and Bedrock integration
+
+  - [x] 5.1 Create Lambda handler and Bedrock integration
+
+
     - Write `lambda/enrich_narratives/handler.py`
     - Initialize Bedrock runtime client
     - Parse input clutch_windows array
@@ -153,120 +171,184 @@
     - Limit to top 10 windows
     - _Requirements: 3.1, 3.4_
   
-  - [ ] 5.2 Build Bedrock prompt template
+  - [x] 5.2 Build Bedrock prompt template
+
+
     - Create prompt template with player_name, champion, timestamp, features
     - Format timestamp as MM:SS
     - Include kill_count, objective type, team_tactic context
     - Request 50-150 word narrative
     - _Requirements: 3.2_
   
-  - [ ] 5.3 Implement Bedrock API calls with retry logic
+  - [x] 5.3 Implement Bedrock API calls with retry logic
+
+
     - Call `invoke_model()` with Claude-3 Sonnet
     - Set max_tokens to 200
     - Implement exponential backoff for 429 errors
     - Retry up to 3 times with 5s, 10s, 20s delays
     - _Requirements: 3.1, 6.3_
   
-  - [ ] 5.4 Add fallback narrative generation
+  - [x] 5.4 Add fallback narrative generation
+
+
     - Create template: "{player_name} secured a {kill_count}-kill at {timestamp} with {objective_type}"
     - Use fallback when Bedrock fails
     - Log fallback usage to CloudWatch
     - _Requirements: 3.3, 6.4_
   
-  - [ ] 5.5 Implement concurrent request processing
+  - [x] 5.5 Implement concurrent request processing
+
+
     - Use asyncio for parallel Bedrock calls
     - Limit to 5 concurrent requests
     - Aggregate results into enriched_clutch_moments array
     - _Requirements: 3.4_
 
-- [ ] 6. Implement DynamoDB storage module
-  - [ ] 6.1 Create storage Lambda function
+
+
+- [x] 6. Implement DynamoDB storage module
+
+
+
+
+  - [x] 6.1 Create storage Lambda function
+
+
+
+
+
     - Write `lambda/store_clutch_moments/handler.py`
     - Initialize DynamoDB client
+
     - Parse enriched_clutch_moments from input
     - _Requirements: 3.5_
   
-  - [ ] 6.2 Implement DynamoDB write operations
+  - [x] 6.2 Implement DynamoDB write operations
+
+
+
+
+
     - Convert impact_score to Decimal type
     - Add created_at timestamp (ISO 8601)
+
     - Call `put_item()` for each clutch moment
     - Handle DynamoDB throttling with retries
     - _Requirements: 3.5_
   
-  - [ ] 6.3 Add query helper functions
+  - [x] 6.3 Add query helper functions
+
+
+
+
     - Implement `get_clutch_moments_by_match(match_id)`
     - Implement `get_top_clutch_moments_by_player(player_id, limit=10)`
     - Use GSI for player queries
     - _Requirements: 5.1_
+- [x] 7. Implement Step Functions state machine
+
+
+
 
 - [ ] 7. Implement Step Functions state machine
-  - [ ] 7.1 Define state machine JSON definition
+
+  - [x] 7.1 Define state machine JSON definition
+
+
     - Create states: FetchMatches, ProcessMatches, ExtractWindows, PredictClutch, EnrichWithNarratives, GenerateRecap, UpdateDashboard
     - Configure state transitions
     - Add input/output paths for data flow
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.6, 4.7_
   
-  - [ ] 7.2 Add retry and error handling configuration
+  - [x] 7.2 Add retry and error handling configuration
+
+
     - Configure retry for States.TaskFailed (3 attempts, exponential backoff)
     - Configure retry for Bedrock.ThrottlingException (3 attempts, 5s initial delay)
     - Set backoff rate to 2.0
     - _Requirements: 4.5_
   
-  - [ ] 7.3 Integrate state machine in CDK stack
+  - [x] 7.3 Integrate state machine in CDK stack
+
+
     - Create StateMachine construct
     - Link Lambda functions as tasks
     - Enable CloudWatch Logs (ALL level)
     - Grant execution role permissions
     - _Requirements: 4.1_
 
-- [ ] 8. Implement QuickSight dashboard integration
-  - [ ] 8.1 Create QuickSight dataset from DynamoDB
+- [x] 8. Implement QuickSight dashboard integration
+
+
+
+
+  - [x] 8.1 Create QuickSight dataset from DynamoDB
     - Configure DynamoDB as data source
     - Define dataset schema (match_id, player_id, impact_score, narrative)
     - Set refresh schedule (every 60 seconds)
     - _Requirements: 5.1_
   
-  - [ ] 8.2 Build "Top Clutch Plays" visualization
+  - [x] 8.2 Build "Top Clutch Plays" visualization
     - Create table visual with top 5 moments by impact_score
     - Add columns: player_name, champion, timestamp, narrative
     - Sort by impact_score descending
     - _Requirements: 5.2_
   
-  - [ ] 8.3 Embed dashboard in frontend
+  - [x] 8.3 Embed dashboard in frontend
     - Generate QuickSight embed URL
     - Add iframe to React component
     - Implement authentication flow
     - _Requirements: 5.2_
 
-- [ ] 9. Integrate clutch moments with Bedrock year-end recap
-  - [ ] 9.1 Modify recap generation Lambda
+- [x] 9. Integrate clutch moments with Bedrock year-end recap
+
+
+
+
+  - [x] 9.1 Modify recap generation Lambda
+
+
     - Query top 5 clutch moments from DynamoDB
     - Extract narratives from clutch moments
     - Add clutch context to Bedrock prompt
     - _Requirements: 5.3, 5.4_
   
-  - [ ] 9.2 Update Bedrock recap prompt template
+  - [x] 9.2 Update Bedrock recap prompt template
+
+
     - Add section: "Your Top Clutch Moments"
     - Include at least 2 clutch narratives in prompt
     - Request recap to reference clutch plays
     - _Requirements: 5.4_
   
-  - [ ] 9.3 Implement shareable image generation
+  - [x] 9.3 Implement shareable image generation
+
+
     - Query highest impact_score clutch moment
     - Add clutch moment details to Bedrock image prompt
     - Generate 800x600 hero card with Stable Diffusion
     - Include player name, champion, win rate, and top clutch moment
     - _Requirements: 5.5_
 
-- [ ] 10. Implement monitoring and observability
-  - [ ] 10.1 Create CloudWatch dashboard
+- [x] 10. Implement monitoring and observability
+
+
+
+
+
+  - [x] 10.1 Create CloudWatch dashboard
+
+
     - Add widget for ClutchPredictionLatency metric
     - Add widget for impact_score distribution
     - Add widget for Lambda error rates
     - Add widget for Bedrock API call counts
     - _Requirements: 7.1, 7.3_
   
-  - [ ] 10.2 Configure CloudWatch alarms
+  - [x] 10.2 Configure CloudWatch alarms
+
+
     - Create alarm for error rate > 5% over 5 minutes
     - Create alarm for avg impact_score deviation > 0.15
     - Create alarm for p99 latency > 10 seconds
@@ -274,27 +356,39 @@
     - Configure SNS notifications
     - _Requirements: 7.4_
   
-  - [ ] 10.3 Implement evaluation sampling
+  - [x] 10.3 Implement evaluation sampling
+
+
     - Sample 1% of predictions randomly
     - Store sampled predictions to S3
     - Include match_id, features, impact_score, timestamp
     - Create S3 lifecycle policy for 90-day retention
     - _Requirements: 7.5_
 
-- [ ] 11. Add error handling and resilience
-  - [ ] 11.1 Implement graceful degradation for missing data
+- [x] 11. Add error handling and resilience
+
+
+
+  - [x] 11.1 Implement graceful degradation for missing data
+
+
     - Log warning when timeline data is missing
     - Return empty windows array
     - Continue pipeline execution
     - _Requirements: 6.1, 6.2_
   
-  - [ ] 11.2 Add structured error responses
+
+
+  - [x] 11.2 Add structured error responses
     - Define error response schema (error_code, error_message, match_id, timestamp, recoverable)
     - Implement error codes: TIMELINE_MISSING, MODEL_NOT_FOUND, BEDROCK_THROTTLED
     - Log errors to CloudWatch with structured format
     - _Requirements: 6.4_
+
   
-  - [ ] 11.3 Implement batch processing resilience
+
+  - [x] 11.3 Implement batch processing resilience
+
     - Catch exceptions for individual matches
     - Continue processing remaining matches
     - Aggregate errors in final response

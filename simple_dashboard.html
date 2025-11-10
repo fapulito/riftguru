@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RiftGuru - Clutch Moments Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .clutch-moments {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 24px;
+            color: #333;
+        }
+        
+        .moment-card {
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .moment-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .moment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .moment-player {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .moment-score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .moment-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 12px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .moment-narrative {
+            color: #444;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: white;
+            font-size: 1.2em;
+        }
+        
+        .error {
+            background: #fee;
+            border: 2px solid #fcc;
+            border-radius: 8px;
+            padding: 20px;
+            color: #c33;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 RiftGuru</h1>
+            <p class="subtitle">AI-Powered Clutch Moment Detection</p>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="total-moments">-</div>
+                <div class="stat-label">Clutch Moments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-score">-</div>
+                <div class="stat-label">Avg Impact Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="total-matches">-</div>
+                <div class="stat-label">Matches Analyzed</div>
+            </div>
+        </div>
+        
+        <div class="clutch-moments">
+            <h2 class="section-title">🏆 Top Clutch Plays</h2>
+            <div id="moments-container">
+                <div class="loading">Loading clutch moments...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Sample data - replace with actual API call
+        const sampleData = [
+            {
+                match_id: "NA1_5172906900",
+                player_name: "DemoPlayer",
+                champion: "Yasuo",
+                start_timestamp: 270000,
+                impact_score: 0.85,
+                narrative: "At 4:30, DemoPlayer executed a game-changing play with 4 kills. This clutch moment demonstrated exceptional skill and game sense, turning the tide of the battle."
+            },
+            {
+                match_id: "NA1_5172906900",
+                player_name: "DemoPlayer",
+                champion: "Yasuo",
+                start_timestamp: 360000,
+                impact_score: 0.86,
+                narrative: "At 6:00, DemoPlayer executed a game-changing play with 3 kills while securing a major objective. This clutch moment demonstrated exceptional skill and game sense."
+            },
+            {
+                match_id: "NA1_5172906900",
+                player_name: "DemoPlayer",
+                champion: "Yasuo",
+                start_timestamp: 630000,
+                impact_score: 0.87,
+                narrative: "At 10:30, DemoPlayer executed a game-changing play with 3 kills. This clutch moment demonstrated exceptional skill and game sense, showcasing perfect positioning."
+            }
+        ];
+        
+        function formatTime(ms) {
+            const minutes = Math.floor(ms / 60000);
+            const seconds = Math.floor((ms % 60000) / 1000);
+            return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        function renderMoments(data) {
+            const container = document.getElementById('moments-container');
+            
+            if (!data || data.length === 0) {
+                container.innerHTML = '<div class="error">No clutch moments found. Run quick_demo_test.py to load sample data.</div>';
+                return;
+            }
+            
+            // Update stats
+            document.getElementById('total-moments').textContent = data.length;
+            const avgScore = (data.reduce((sum, m) => sum + m.impact_score, 0) / data.length).toFixed(2);
+            document.getElementById('avg-score').textContent = avgScore;
+            const uniqueMatches = new Set(data.map(m => m.match_id)).size;
+            document.getElementById('total-matches').textContent = uniqueMatches;
+            
+            // Sort by impact score
+            data.sort((a, b) => b.impact_score - a.impact_score);
+            
+            // Render moments
+            container.innerHTML = data.map(moment => `
+                <div class="moment-card">
+                    <div class="moment-header">
+                        <div class="moment-player">${moment.player_name} - ${moment.champion || 'Unknown'}</div>
+                        <div class="moment-score">${moment.impact_score.toFixed(2)}</div>
+                    </div>
+                    <div class="moment-meta">
+                        <span>⏱️ ${formatTime(moment.start_timestamp)}</span>
+                        <span>🎯 Match: ${moment.match_id.substring(0, 15)}...</span>
+                    </div>
+                    <div class="moment-narrative">${moment.narrative}</div>
+                </div>
+            `).join('');
+        }
+        
+        // Load data
+        // In production, this would call your API Gateway endpoint
+        // For demo, using sample data
+        setTimeout(() => {
+            renderMoments(sampleData);
+        }, 500);
+        
+        // Uncomment to fetch from actual API:
+        /*
+        fetch('YOUR_API_GATEWAY_URL/clutch-moments')
+            .then(response => response.json())
+            .then(data => renderMoments(data))
+            .catch(error => {
+                console.error('Error loading data:', error);
+                document.getElementById('moments-container').innerHTML = 
+                    '<div class="error">Error loading clutch moments. Check console for details.</div>';
+            });
+        */
+    </script>
+</body>
+</html>

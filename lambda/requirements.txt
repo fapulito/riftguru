@@ -1,0 +1,13 @@
+# Lambda Layer Dependencies
+# Install with: pip install -r requirements.txt -t python/
+
+# Riot API client
+requests>=2.31.0
+
+# AWS SDK (usually pre-installed in Lambda, but included for local dev)
+boto3>=1.28.0
+
+# ML dependencies (for predict_clutch Lambda)
+lightgbm>=4.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0

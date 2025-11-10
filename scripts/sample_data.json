@@ -1,0 +1,10 @@
+{
+  "match_id": {"S": "match_001"},
+  "start_timestamp": {"N": "1234567890"},
+  "player_id": {"S": "player_001"},
+  "player_name": {"S": "Faker"},
+  "champion": {"S": "Yasuo"},
+  "impact_score": {"N": "0.95"},
+  "narrative": {"S": "Incredible pentakill secured the game at Baron!"},
+  "created_at": {"S": "2025-01-10T02:00:00Z"}
+}

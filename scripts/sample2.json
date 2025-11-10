@@ -1,0 +1,10 @@
+{
+  "match_id": {"S": "match_002"},
+  "start_timestamp": {"N": "1234567900"},
+  "player_id": {"S": "player_002"},
+  "player_name": {"S": "Showmaker"},
+  "champion": {"S": "Zed"},
+  "impact_score": {"N": "0.92"},
+  "narrative": {"S": "Clutch assassination turned the teamfight!"},
+  "created_at": {"S": "2025-01-10T02:05:00Z"}
+}

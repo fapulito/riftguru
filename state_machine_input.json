@@ -1,0 +1,8 @@
+{
+  "match_id": "NA1_5172906900",
+  "player_id": "test-player-123",
+  "player_name": "TestPlayer",
+  "game_name": "TestPlayer",
+  "tag_line": "NA1",
+  "s3_path": "s3://riftguru-matches-643236078550/raw/NA1_5172906900.json"
+}

@@ -1,0 +1,31 @@
+{
+  "function_name": "predict-clutch",
+  "description": "Score match windows using LightGBM model to identify high-impact clutch moments",
+  "runtime": "python3.12",
+  "handler": "handler.lambda_handler",
+  "memory_size_mb": 1024,
+  "timeout_seconds": 30,
+  "environment_variables": {
+    "MODEL_S3_BUCKET": "riftguru-models-prod",
+    "MODEL_S3_KEY": "clutch_lgbm.pkl",
+    "CLUTCH_THRESHOLD": "0.75",
+    "LOG_LEVEL": "INFO"
+  },
+  "iam_permissions": [
+    "s3:GetObject - Download trained model from S3",
+    "cloudwatch:PutMetricData - Emit prediction metrics to CloudWatch",
+    "logs:CreateLogGroup - Create CloudWatch log groups",
+    "logs:CreateLogStream - Create CloudWatch log streams",
+    "logs:PutLogEvents - Write logs to CloudWatch"
+  ],
+  "tags": {
+    "project": "riftguru",
+    "component": "clutch-play-detection",
+    "hackathon": "rift-rewind-2025"
+  },
+  "notes": {
+    "memory": "1024 MB required for LightGBM model (~50 MB) and pandas operations",
+    "cold_start": "First invocation downloads model from S3 (~500ms), subsequent warm starts use cached model",
+    "package_size": "~100-120 MB due to LightGBM and pandas dependencies"
+  }
+}

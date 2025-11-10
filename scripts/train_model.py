@@ -179,7 +179,6 @@ class ClutchModelTrainer:
         logger.info(f"Early stopping rounds: {self.early_stopping_rounds}")
         
         # Train model with early stopping
-        evals_result = {}
         self.model = lgb.train(
             self.params,
             train_data,
@@ -189,12 +188,11 @@ class ClutchModelTrainer:
             callbacks=[
                 lgb.early_stopping(stopping_rounds=self.early_stopping_rounds),
                 lgb.log_evaluation(period=50)
-            ],
-            evals_result=evals_result
+            ]
         )
         
-        # Store training history
-        self.training_history = evals_result
+        # Store training history (not available in newer LightGBM versions)
+        self.training_history = {}
         
         logger.info(f"Training completed. Best iteration: {self.model.best_iteration}")
         logger.info(f"Best validation AUC: {self.model.best_score['valid']['auc']:.4f}")

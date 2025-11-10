@@ -1,0 +1,10 @@
+{
+  "match_id": {"S": "match_004"},
+  "start_timestamp": {"N": "1234567920"},
+  "player_id": {"S": "player_004"},
+  "player_name": {"S": "Caps"},
+  "champion": {"S": "Sylas"},
+  "impact_score": {"N": "0.87"},
+  "narrative": {"S": "Stolen ultimate won the crucial teamfight!"},
+  "created_at": {"S": "2025-01-10T02:15:00Z"}
+}

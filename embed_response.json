@@ -1,0 +1,1 @@
+{"statusCode": 500, "body": "{\"error\": \"Internal server error\", \"message\": \"An error occurred (InvalidParameterValueException) when calling the RegisterUser operation: The following parameters are not applicable to this identity type: Session Name. AWS account ID: 643236078550, Namespace: default. \"}"}

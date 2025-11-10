@@ -1,0 +1,10 @@
+{
+  "match_id": {"S": "match_005"},
+  "start_timestamp": {"N": "1234567930"},
+  "player_id": {"S": "player_005"},
+  "player_name": {"S": "Perkz"},
+  "champion": {"S": "LeBlanc"},
+  "impact_score": {"N": "0.85"},
+  "narrative": {"S": "Outplay in mid lane secured the game-winning pick!"},
+  "created_at": {"S": "2025-01-10T02:20:00Z"}
+}

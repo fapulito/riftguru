@@ -1,0 +1,10 @@
+{
+  "match_id": {"S": "match_003"},
+  "start_timestamp": {"N": "1234567910"},
+  "player_id": {"S": "player_003"},
+  "player_name": {"S": "Chovy"},
+  "champion": {"S": "Azir"},
+  "impact_score": {"N": "0.89"},
+  "narrative": {"S": "Perfect Shurima Shuffle secured Elder Dragon!"},
+  "created_at": {"S": "2025-01-10T02:10:00Z"}
+}

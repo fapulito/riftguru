@@ -1,0 +1,35 @@
+{
+  "training_date": "2025-11-10T17:53:52.627484",
+  "model_type": "LightGBM",
+  "hyperparameters": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_data_in_leaf": 20,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 5,
+    "verbose": -1
+  },
+  "num_boost_round": 500,
+  "early_stopping_rounds": 30,
+  "best_iteration": 2,
+  "training_samples": 289,
+  "validation_samples": 73,
+  "train_auc": 0.9990228922389727,
+  "validation_auc": 1.0,
+  "optimal_threshold": 0.6855494305305202,
+  "optimal_f1": 0.99999999995,
+  "feature_names": [
+    "kill_count",
+    "death_count",
+    "damage_taken",
+    "damage_received",
+    "objective_flag",
+    "crowd_control_time",
+    "position_score",
+    "role_score",
+    "team_tactic"
+  ]
+}

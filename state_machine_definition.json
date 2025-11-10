@@ -1,0 +1,179 @@
+{
+  "Comment": "RiftGuru Clutch Play Detection Pipeline",
+  "StartAt": "FetchMatches",
+  "States": {
+    "FetchMatches": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${FetchMatchesLambdaArn}",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.fetch_result",
+      "ResultSelector": {
+        "match_ids.$": "$.Payload.match_ids"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "ProcessMatches"
+    },
+    "ProcessMatches": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${ProcessMatchesLambdaArn}",
+        "Payload": {
+          "match_ids.$": "$.fetch_result.match_ids"
+        }
+      },
+      "ResultPath": "$.process_result",
+      "ResultSelector": {
+        "processed_matches.$": "$.Payload.processed_matches"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "ExtractWindows"
+    },
+    "ExtractWindows": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${ExtractWindowsLambdaArn}",
+        "Payload": {
+          "matches.$": "$.process_result.processed_matches"
+        }
+      },
+      "ResultPath": "$.extract_result",
+      "ResultSelector": {
+        "windows.$": "$.Payload.windows"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "PredictClutch"
+    },
+    "PredictClutch": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${PredictClutchLambdaArn}",
+        "Payload": {
+          "windows.$": "$.extract_result.windows"
+        }
+      },
+      "ResultPath": "$.predict_result",
+      "ResultSelector": {
+        "clutch_windows.$": "$.Payload.clutch_windows"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "EnrichWithNarratives"
+    },
+    "EnrichWithNarratives": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${EnrichNarrativesLambdaArn}",
+        "Payload": {
+          "clutch_windows.$": "$.predict_result.clutch_windows"
+        }
+      },
+      "ResultPath": "$.enrich_result",
+      "ResultSelector": {
+        "enriched_moments.$": "$.Payload.enriched_clutch_moments"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        },
+        {
+          "ErrorEquals": ["Bedrock.ThrottlingException"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "GenerateRecap"
+    },
+    "GenerateRecap": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${GenerateRecapLambdaArn}",
+        "Payload": {
+          "player_name.$": "$.player_name",
+          "puuid.$": "$.puuid",
+          "enriched_moments.$": "$.enrich_result.enriched_moments"
+        }
+      },
+      "ResultPath": "$.recap_result",
+      "ResultSelector": {
+        "recap.$": "$.Payload.recap"
+      },
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        },
+        {
+          "ErrorEquals": ["Bedrock.ThrottlingException"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Next": "UpdateDashboard"
+    },
+    "UpdateDashboard": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${UpdateDashboardLambdaArn}",
+        "Payload": {
+          "player_name.$": "$.player_name",
+          "puuid.$": "$.puuid",
+          "recap.$": "$.recap_result.recap",
+          "enriched_moments.$": "$.enrich_result.enriched_moments"
+        }
+      },
+      "ResultPath": "$.dashboard_result",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "End": true
+    }
+  }
+}
