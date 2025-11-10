@@ -2,7 +2,7 @@
 
 > Automatically detect and highlight the most impactful moments from League of Legends matches using machine learning
 
-[![Live Demo](https://img.shields.io/badge/demo-live-success)](https://riftguru-dashboard-a6g5hp591-calivision.vercel.app)
+[![Live Demo](https://img.shields.io/badge/demo-live-success)](https://riftguru.california.vision)
 [![AWS](https://img.shields.io/badge/AWS-Serverless-orange)](https://aws.amazon.com)
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -11,7 +11,7 @@
 
 RiftGuru uses hybrid rule-based and ML-augmented detection to identify clutch moments in League of Legends matches. Built for the AWS AI Hackathon 2025, it processes Riot API data through a serverless pipeline to generate AI-powered narratives of your best plays.
 
-**[View Live Dashboard](https://riftguru-dashboard-a6g5hp591-calivision.vercel.app)** | **[Watch Demo Video](#)** | **[Read Documentation](docs/)**
+**[View Live Dashboard](https://riftguru.california.vision)** | **[Watch Demo Video](#)** | **[Read Documentation](docs/)**
 
 ## ✨ Features
 
