@@ -250,10 +250,10 @@ MIT License - see [LICENSE](LICENSE) file
 
 ## 📧 Contact
 
-- **Author**: Your Name
-- **Email**: your.email@example.com
-- **GitHub**: [@yourusername](https://github.com/yourusername)
-- **Demo**: [Live Dashboard](https://riftguru-dashboard-a6g5hp591-calivision.vercel.app)
+- **Author**: David Anderson
+- **Email**: info [at] homesolarsavemoney [dot] com
+- **GitHub**: [@fapulito](https://github.com/fapulito)
+- **Demo**: [Live Dashboard](https://riftguru.california.vision)
 
 ---
 
